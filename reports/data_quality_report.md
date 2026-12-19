@@ -34,7 +34,56 @@ Live NAV data was successfully fetched for six mutual fund schemes:
 5.Axis Bluechip
 6.Kotak Bluechip
 
-**6.Conclusion**
-Data ingestion, initial fund master exploration, scheme code validation, and live NAV fetching have been completed successfully.
 
-Further data quality checks, including missing values and duplicate records across all datasets, can be documented as they are completed.
+**6.AMFI Scheme Code Understanding**
+
+AMFI scheme codes are numeric identifiers used to identify mutual fund schemes.
+
+Examples:
+- HDFC Top 100 Direct: 125497
+- SBI Bluechip: 119551
+- ICICI Bluechip: 120503
+- Nippon Large Cap: 118632
+- Axis Bluechip: 119092
+- Kotak Bluechip: 120841
+
+These scheme codes are used in MFAPI URLs to retrieve scheme details and historical NAV data.
+
+Example API:
+https://api.mfapi.in/mf/125497
+
+The scheme code identifies the scheme; it does not encode the fund house or risk category.
+
+**7.AMFI Code Validation Result**
+
+All 40 scheme codes in fund_master were found in nav_history.
+
+- Matching codes: 40
+- Missing codes: 0
+- Extra codes: 0
+
+Result: Successful validation.
+
+**8.Data Quality Findings**
+
+Dataset Inspection
+- All 10 CSV datasets were loaded using Python Pandas.
+- Dataset dimensions were inspected using `.shape`.
+- Column data types were inspected using `.dtypes`.
+- First five records were inspected using `.head()`.
+
+Missing Values
+- Missing values were checked in each dataset using `.isnull().sum()`.
+- The total missing-value counts are to be recorded based on the final data quality check.
+
+Duplicate Records
+- Duplicate records were checked using `.duplicated().sum()`.
+- The duplicate counts are to be recorded based on the final data quality check.
+
+Scheme Code Consistency
+- All 40 scheme codes in fund_master were found in nav_history.
+- No missing scheme codes were identified.
+- No extra scheme codes were identified.
+
+**Conclusion**
+Initial dataset inspection and scheme code validation were completed successfully. Missing values and duplicate records were checked to identify potential data quality issues.Data ingestion, initial fund master exploration, scheme code validation, and live NAV fetching have been completed successfully.

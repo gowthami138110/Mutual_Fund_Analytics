@@ -27,7 +27,6 @@ print(df["sub_category"].unique())
 print("\nUnique Risk Categories:")
 print(df["risk_category"].unique())
 
-# Scheme Code Validation
 
 fund_master = pd.read_csv(
     "data/raw/1788499983024-b042c300-01_fund_master.csv"
@@ -43,7 +42,6 @@ print(fund_master.columns.tolist())
 print("\nNAV History Columns:")
 print(nav_history.columns.tolist())
 
-#scheme code validation
 
 fund_codes = set(
     fund_master["amfi_code"].dropna().astype(str).str.strip()
@@ -71,3 +69,18 @@ print("\nExtra Codes in NAV History:")
 print(extra_in_nav)
 
 print("\nValidation Completed!")
+
+
+import os
+folder="data/raw"
+print("\n===== FINAL DATA QUALITY SUMMARY =====")
+
+for file in os.listdir(folder):
+    if file.lower().endswith(".csv"):
+        path = os.path.join(folder, file)
+        data = pd.read_csv(path)
+
+        print("\nDataset:", file)
+        print("Rows and Columns:", data.shape)
+        print("Total Missing Values:", data.isnull().sum().sum())
+        print("Duplicate Records:", data.duplicated().sum())
